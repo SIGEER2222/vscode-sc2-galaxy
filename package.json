@@ -1,0 +1,83 @@
+{
+  "name": "vscode-sc2-galaxy",
+  "displayName": "SC2 Galaxy",
+  "description": "Syntax highlighting, symbol navigation, and completion support for StarCraft II Galaxy script files.",
+  "version": "0.0.3",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "galaxy",
+    "starcraft",
+    "starcraft2",
+    "sc2",
+    "mod",
+    "language"
+  ],
+  "activationEvents": [
+    "onLanguage:galaxy",
+    "onCommand:galaxy.refreshIndex"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out/**",
+    "snippets/**",
+    "syntaxes/**",
+    "language-configuration.json",
+    "LICENSE",
+    "README.md",
+    "package.json"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "galaxy",
+        "aliases": [
+          "Galaxy",
+          "Galaxy Script"
+        ],
+        "extensions": [
+          ".galaxy"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "galaxy",
+        "scopeName": "source.galaxy",
+        "path": "./syntaxes/galaxy.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "galaxy",
+        "path": "./snippets/galaxy.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "galaxy.refreshIndex",
+        "title": "Galaxy: Refresh Symbol Index"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository",
+    "dev": "npm run compile && code --extensionDevelopmentPath=."
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.36",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "^5.4.5"
+  }
+}

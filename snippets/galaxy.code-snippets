@@ -1,0 +1,59 @@
+{
+  "Galaxy Function": {
+    "prefix": "gfunc",
+    "body": [
+      "${1:void} ${2:MyFunction}(${3})",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Insert a Galaxy function template."
+  },
+  "Galaxy Native Declaration": {
+    "prefix": "gnative",
+    "body": [
+      "native ${1:void} ${2:MyNative}(${3})"
+    ],
+    "description": "Insert a native Galaxy declaration."
+  },
+  "Galaxy If Block": {
+    "prefix": "gif",
+    "body": [
+      "if (${1:condition})",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Insert a Galaxy if block."
+  },
+  "Galaxy For Loop": {
+    "prefix": "gfor",
+    "body": [
+      "for (${1:int} ${2:i} = ${3:0}; ${2:i} < ${4:10}; ${2:i}++)",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Insert a Galaxy for loop."
+  },
+  "Galaxy While Loop": {
+    "prefix": "gwhile",
+    "body": [
+      "while (${1:condition})",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Insert a Galaxy while loop."
+  },
+  "Galaxy Struct": {
+    "prefix": "gstruct",
+    "body": [
+      "struct ${1:MyStruct}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Insert a Galaxy struct template."
+  }
+}
